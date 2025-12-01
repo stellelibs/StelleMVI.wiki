@@ -4,6 +4,16 @@ Welcome to the official wiki for **StelleMVI**. This section provides practical 
 
 Whether you are just getting started or want to explore advanced patterns, these guides are designed to walk you through the core concepts and features of StelleMVI.
 
-## Tutorials
+## Core Guides
 
-*   **[Practical Tutorial (English)](https://github.com/stellelibs/StelleMVI/wiki/Practical-Tutorial-(English))**
+1.  **[Basic Tutorial (No Dependency Injection)](https://github.com/stellelibs/StelleMVI/wiki/Basic-Tutorial-(No-DI))**  
+    *Learn the fundamentals of StelleMVI by building a feature without any dependency injection framework. This is the best place to start.*
+
+2.  **[Koin Integration Guide](https://github.com/stellelibs/StelleMVI/wiki/Koin-Integration-Guide)**  
+    *A dedicated guide to integrating StelleMVI with Koin for robust dependency injection in your KMP project.*
+
+3.  **[UseCase Module Guide](https://github.com/stellelibs/StelleMVI/wiki/UseCase-Module-Guide)**  
+    *Learn how to use the `usecase` module to structure your business logic cleanly and effectively.*
+
+4.  **[Dispatchers Module Guide](https://github.com/stellelibs/StelleMVI/wiki/Dispatchers-Module-Guide)**  
+    *Understand the `dispatchers` module and how it provides a consistent way to manage coroutine dispatchers across all platforms.*
