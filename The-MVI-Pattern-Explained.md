@@ -52,7 +52,7 @@ graph TD
     end
 
     subgraph "Presentation Logic (ViewModel)"
-        ViewModel["<b>ViewModel</b><br/>(StelleViewModel / StelleViewModelKoin)"]
+        ViewModel["<b>ViewModel&Data</b><br/>(StelleViewModel / StelleViewModelKoin) & (StelleData)"]
         Reducer["<b>Reducer</b><br/>(StelleReducer)"]
         State["<b>State</b><br/>(StelleState)"]
         Effect["<b>Effect</b><br/>(StelleEffect)"]
@@ -80,13 +80,6 @@ graph TD
 
 
 
-1.  The **User** interacts with the **View** (e.g., clicks a button).
-2.  The **View** translates this interaction into an **Intent** (e.g., `IncrementIntent`) and sends it to the **ViewModel**.
-3.  The **ViewModel** receives the **Intent** and executes the appropriate business logic.
-4.  After the logic is complete, the **ViewModel** creates an **Event** (e.g., `CounterIncrementedEvent`).
-5.  The **ViewModel** sends this **Event** to the **Reducer**.
-6.  The **Reducer** takes the current **State** and the **Event**, and produces a new, updated **State**.
-7.  The **ViewModel** saves this new **State** and exposes it through its observable `State` stream.
-8.  The **View**, which is observing the `State` stream, automatically receives the new **State** and re-renders itself to reflect the changes.
+
 
 The loop is complete. This ensures that the UI is always a direct function of the state, making your app easier to reason about and test.
