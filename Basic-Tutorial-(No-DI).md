@@ -93,12 +93,13 @@ class LandingScreen(
     private val navigateToDetail: (Pokemon) -> Unit
 ) : StelleScreen<LandingState, LandingViewModel>() {
 
+
     @Composable
     override fun createViewModel(): LandingViewModel {
-        // Manually create the ViewModel and its dependencies
+        // Manually create the ViewModel and its dependencies you can do it with your DI
         val getPokemonsUseCase = GetPokemonsUseCase(...)
         return  val viewModel: LoginViewModel = viewModel(
-        factory = LoginViewModelFactory(getPokemonsUseCase)
+        factory = PokemonViewModelFactory(getPokemonsUseCase)
        )
 
     }
