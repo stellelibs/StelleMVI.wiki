@@ -97,7 +97,7 @@ class LandingScreen(
     private val navigateToDetail: (Pokemon) -> Unit
 ) : StelleScreenKoin<LandingState, LandingViewModel>() {
 
-    // Recommended: Override viewModelClass for type-safe, direct injection
+    // Recommended but optional: Override viewModelClass for type-safe, direct injection 
     override val viewModelClass = LandingViewModel::class
 
     @Composable
