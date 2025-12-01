@@ -17,7 +17,7 @@ Whether you are just getting started or want to explore advanced patterns, these
 4. **[Advanced Guide: Parent-Child ViewModels](https://github.com/stellelibs/StelleMVI/wiki/Advanced-Guide:-Parent-Child-ViewModels)**  
     *Explore the powerful Parent-Child pattern for managing complexity in large screens.*
 
-5**[UseCase Module Guide](https://github.com/stellelibs/StelleMVI/wiki/UseCase-Module-Guide)**  
+5. **[UseCase Module Guide](https://github.com/stellelibs/StelleMVI/wiki/UseCase-Module-Guide)**  
     *Learn how to use the `usecase` module to structure your business logic cleanly and effectively.*
 
 6. **[Dispatchers Module Guide](https://github.com/stellelibs/StelleMVI/wiki/Dispatchers-Module-Guide)**  
