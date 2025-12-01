@@ -137,18 +137,12 @@ class PokemonDetailViewModel(
     data: StelleData<PokemonDetailState>,
     reducer: PokemonDetailReducer,
     // You must now pass all child dependencies to the parent
-    getStatsUseCase: GetPokemonStatsUseCase,
-    getMovesUseCase: GetPokemonMovesUseCase
+    childrenParam:StelleChildViewModelContainer<PokemonDetailState>
 ) : StelleViewModel<PokemonDetailState, StelleEvent>(data, reducer) {
 
-    // 1. Manually create instances of the children
-    private val statsViewModel = StatsViewModel(getStatsUseCase)
-    private val movesViewModel = MovesViewModel(getMovesUseCase)
 
     // 2. Override `children` to provide the container with the list of children
-    override val children = object : StelleChildViewModelContainer<PokemonDetailState> {
-        override val childrenViewModels = listOf(statsViewModel, movesViewModel)
-    }
+    override val children = childrenParam
 
     // The `init` block in the base `StelleParentViewModel` automatically calls `setParents()`,
     // which establishes the connection. No extra work is needed here.
