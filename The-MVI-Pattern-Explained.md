@@ -52,7 +52,9 @@ graph TD
     end
 
     subgraph "Presentation Logic (ViewModel)"
-        ViewModel["<b>ViewModel\nData</b><br/>(StelleViewModel / StelleViewModelKoin) \n (StelleData)"]
+        ViewModel["<b>ViewModel
+Data</b><br/>(StelleViewModel / StelleViewModelKoin) 
+ (StelleData)"]
         Reducer["<b>Reducer</b><br/>(StelleReducer)"]
         State["<b>State</b><br/>(StelleState)"]
         Effect["<b>Effect</b><br/>(StelleEffect)"]
