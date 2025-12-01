@@ -155,3 +155,6 @@ val detailModule = module {
 ```
 
 Now, your `PokemonDetailScreen` can be built from smaller, focused Composables (`PokemonStatsSection`, `PokemonMovesSection`), keeping your UI and logic perfectly decoupled and maintainable.
+
+- **Learn how to integrate StelleMVI with Koin:** **[Koin Integration Guide](https://github.com/stellelibs/StelleMVI/wiki/Koin-Integration-Guide)**
+
