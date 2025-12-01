@@ -56,7 +56,7 @@ class LandingViewModel(
     // Dependencies are passed in the constructor
     private val getPokemonsUseCase: GetPokemonsUseCase
 ) : StelleViewModel<LandingState, StelleEvent>(
-    // Provide the initial state and reducer directly
+    // Provide the initial state and reducer directly or you can pass by contructor
     data = StelleData(initialState = LandingState()),
     reducer = LandingReducer()
 ) {
@@ -97,7 +97,10 @@ class LandingScreen(
     override fun createViewModel(): LandingViewModel {
         // Manually create the ViewModel and its dependencies
         val getPokemonsUseCase = GetPokemonsUseCase(...)
-        return LandingViewModel(getPokemonsUseCase)
+        return  val viewModel: LoginViewModel = viewModel(
+        factory = LoginViewModelFactory(getPokemonsUseCase)
+       )
+
     }
 
     @Composable
