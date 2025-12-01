@@ -45,8 +45,39 @@ Represents a one-time action that the View should perform, such as navigating to
 
 The magic of MVI lies in its predictable, cyclical data flow.
 
-![MVI Flow](https://www.kodeco.com/wp-content/uploads/2022/02/mvi-light.png)
-*Image from Kodeco*
+```mermaid
+graph TD
+    subgraph "UI Layer"
+        View["<b>View / Screen</b><br/>(StelleScreen)"]
+    end
+
+    subgraph "Presentation Logic (ViewModel)"
+        ViewModel["<b>ViewModel</b><br/>(StelleViewModel / StelleViewModelKoin)"]
+        Reducer["<b>Reducer</b><br/>(StelleReducer)"]
+        State["<b>State</b><br/>(StelleState)"]
+        Effect["<b>Effect</b><br/>(StelleEffect)"]
+    end
+
+    subgraph "Business Logic (Optional)"
+        UseCase["<b>UseCase</b><br/>(StelleUseCase)"]
+    end
+
+    View -- "1. Envía Intent<br/>(StelleIntent)" --> ViewModel
+    ViewModel -- "2. Llama a" --> UseCase
+    UseCase -- "3. Devuelve un Resultado" --> ViewModel
+    ViewModel -- "4. Crea un Event<br/>(StelleEvent)" --> Reducer
+    Reducer -- "5. Crea un nuevo" --> State
+    ViewModel -- "6. Guarda y expone el" --> State
+    State -- "7. Es observado por la" --> View
+    ViewModel -. "8. Dispara un" .-> Effect
+    Effect -. "9. Es manejado por la" .-> View
+
+    style ViewModel fill:#D6E3FF,stroke:#415F91,stroke-width:2px
+    style View fill:#F3F3FA,stroke:#44474E,stroke-width:1px
+    style State fill:#E7E8EE,stroke:#44474E,stroke-width:1px
+    style Effect fill:#FFF,stroke:#006A66,stroke-width:2px,stroke-dasharray: 5 5
+```
+
 
 1.  The **User** interacts with the **View** (e.g., clicks a button).
 2.  The **View** translates this interaction into an **Intent** (e.g., `IncrementIntent`) and sends it to the **ViewModel**.
