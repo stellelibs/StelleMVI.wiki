@@ -31,7 +31,7 @@ You can also inject `StelleDispatchers` or use `IODispatcher` directly in your c
 
 ```kotlin
 class MyViewModel(
-    private val dispatchers: StelleDispatchers // Injected by Koin
+    private val dispatchers: StelleDispatchers
 ) : ViewModel() {
 
     fun doSomething() {
