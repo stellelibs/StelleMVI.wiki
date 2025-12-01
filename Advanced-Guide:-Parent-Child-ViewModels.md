@@ -155,8 +155,7 @@ class PokemonDetailViewModel(
 ```
 
 In this setup:
-- The Parent (`PokemonDetailViewModel`) acts as a factory for its children.
-- It overrides the `children` property to provide an anonymous object that implements `StelleChildViewModelContainer`.
+- It overrides the `children` property to provide an aobject that implements `StelleChildViewModelContainer`.
 - The base `StelleParentViewModel` handles the rest, calling `setParent` on each child and delegating `handleIntent` calls.
 
 This manual approach gives you full control but requires more boilerplate code, especially for managing the dependencies of child ViewModels. Using a DI framework like **Koin** automates this process, which is why it's the recommended approach for complex scenarios.
