@@ -21,7 +21,7 @@ The central orchestrator. Its job is to:
 - **Emit Events** that will be processed by a `Reducer` to create a new state.
 - **Expose the `State`** as an observable stream for the View.
 - **Trigger one-time `Effects`**.
-- **In StelleMVI**: A class that extends `StelleViewModel` or `StelleViewModelKoin` and `StelleData.
+- **In StelleMVI**: A class that extends `StelleViewModel` or `StelleViewModelKoin` and `StelleData`.
 
 ### 4. Event
 An internal action that represents a completed operation. While an `Intent` is *what the user wants to do*, an `Event` is *what has happened* as a result of some logic. For example, a `LoadDataIntent` might result in a `DataLoadedEvent` or a `DataLoadingErrorEvent`.
