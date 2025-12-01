@@ -117,3 +117,6 @@ internal fun presentationModule() = module {
 ```
 
 This pattern allows you to build highly complex, yet perfectly decoupled, UI components.
+
+- **[Advanced Guide: Parent-Child ViewModels](https://github.com/stellelibs/StelleMVI/wiki/Advanced-Guide:-Parent-Child-ViewModels)**  
+    *Explore the powerful Parent-Child pattern for managing complexity in large screens.*
