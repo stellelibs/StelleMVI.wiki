@@ -52,7 +52,7 @@ graph TD
     end
 
     subgraph "Presentation Logic (ViewModel)"
-ViewModel["<b>ViewModel<br/>Data</b><br/><i>(StelleViewModel<br/>StelleData)</i>"]
+ViewModel["<b>Store<br/>Data</b><br/><i>(StelleViewModel<br/>StelleData)</i>"]
         
         Reducer["<b>Reducer</b><br/>(StelleReducer)"]
         State["<b>State</b><br/>(StelleState)"]
