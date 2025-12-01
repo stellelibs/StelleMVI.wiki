@@ -8,133 +8,150 @@ While you can build most features with a single ViewModel, this pattern becomes 
 
 ## 1. The Problem: The "Massive" ViewModel
 
-Imagine a user dashboard screen. It might have:
-- A profile header with the user's name and avatar.
-- A list of recent notifications.
-- A chart displaying recent activity.
-- A list of quick actions.
+Imagine a `PokemonDetailScreen`. It needs to display:
+- Basic info (name, image).
+- A detailed list of base stats (HP, Attack, Defense, etc.).
+- A potentially long and filterable list of learnable moves.
 
-Puting all the logic for these sections into a single `DashboardViewModel` can make it bloated, hard to test, and difficult to maintain.
+Puting all the logic for fetching stats, fetching moves, and handling filtering into a single `PokemonDetailViewModel` can make it bloated and hard to maintain.
 
 ## 2. The Solution: Decomposing the Screen
 
 The Parent-Child pattern allows you to break down the screen's logic into smaller, focused ViewModels:
 
-- **`DashboardViewModel` (Parent)**: Manages the overall `DashboardState`, handles global actions (like refreshing the entire screen), and acts as the orchestrator.
-- **`ProfileHeaderViewModel` (Child)**: Manages only the logic for updating the user's profile information.
-- **`NotificationsViewModel` (Child)**: Manages only the logic for fetching and dismissing notifications.
+- **`PokemonDetailViewModel` (Parent)**: Manages the overall `PokemonDetailState` and the currently selected Pokémon.
+- **`StatsViewModel` (Child)**: Manages only the logic for fetching and displaying the Pokémon's stats.
+- **`MovesViewModel` (Child)**: Manages only the logic for fetching, displaying, and filtering the Pokémon's moves.
 
-All these ViewModels **share the same `DashboardState`**, but each is responsible for a different part of it.
+All these ViewModels **share the same `PokemonDetailState`**, but each is responsible for a different part of it.
 
 ## 3. How It Works: The Core Components
 
-- **`StelleViewModelKoin` (Parent)**: A ViewModel that can contain children. It automatically creates a Koin `scope` to manage its children's lifecycle.
-- **`StelleChildViewModelKoin` (Child)**: A special ViewModel that has no state of its own. It reads from and writes to its parent's state.
-- **`StelleChildViewModelContainer`**: A simple class that you implement to declare the list of child ViewModels for a given parent.
+- **`StelleViewModelKoin` (Parent)**: A ViewModel that creates a Koin `scope` to manage its children's lifecycle.
+- **`StelleChildViewModelKoin` (Child)**: A ViewModel that reads from and writes to its parent's state.
+- **`StelleChildViewModelContainer`**: A class that declares the list of child ViewModels for a given parent.
 
 ## 4. Step-by-Step Example
 
-Let's implement a simplified Dashboard with a Profile Header.
+Let's implement our `PokemonDetailScreen` with `StatsViewModel` and `MovesViewModel` as children.
 
 #### Step 1: Define the Shared State and Events
 
 ```kotlin
 // A single state is shared by the parent and all its children
-data class DashboardState(
-    val userName: String = "Loading...",
-    val notifications: List<Notification> = emptyList(),
-    val isHeaderLoading: Boolean = false
+data class PokemonDetailState(
+    val pokemon: Pokemon, // Set by the parent
+    val stats: List<Stat> = emptyList(),
+    val moves: List<Move> = emptyList(),
+    val isLoadingStats: Boolean = false,
+    val isLoadingMoves: Boolean = false
 ) : StelleState
 
-// Event specific to the profile header
-data class ProfileNameLoadedEvent(val newName: String) : StelleEvent
+// Events specific to the children
+data class StatsLoadedEvent(val stats: List<Stat>) : StelleEvent
+data class MovesLoadedEvent(val moves: List<Move>) : StelleEvent
 
-// Intent specific to the profile header
-object FetchNewProfileNameIntent : StelleIntent
+// Intents specific to the children
+object LoadStatsIntent : StelleIntent
+object LoadMovesIntent : StelleIntent
 ```
 
-#### Step 2: Create the Child ViewModel
+#### Step 2: Create the Child ViewModels (with UseCases)
 
-The child handles a small, specific piece of logic. Note that it extends `StelleChildViewModelKoin` and shares the parent's `State`.
+Each child handles a small, specific piece of logic using its own `UseCase`.
 
 ```kotlin
-class ProfileHeaderViewModel(
-    private val profileRepository: ProfileRepository
-) : StelleChildViewModelKoin<DashboardState, StelleEvent>(ProfileHeaderReducer()) {
+// StatsViewModel (Child)
+class StatsViewModel(
+    private val getStatsUseCase: GetPokemonStatsUseCase
+) : StelleChildViewModelKoin<PokemonDetailState, StelleEvent>(StatsReducer()) {
+
+    init {
+        // The child can trigger its own logic
+        handleIntent(LoadStatsIntent)
+    }
 
     override fun handleIntent(intent: StelleIntent) {
-        if (intent is FetchNewProfileNameIntent) {
+        if (intent is LoadStatsIntent) {
             // This child only cares about this one intent
-            viewModelScope.launch {
-                val newName = profileRepository.fetchUserName()
-                sendEvent(ProfileNameLoadedEvent(newName))
-            }
+            executeUseCase(
+                useCase = getStatsUseCase,
+                params = data.state.value.pokemon.id, // Reads from shared state
+                onSuccess = { stats -> sendEvent(StatsLoadedEvent(stats)) },
+                onError = { /* ... */ }
+            )
         }
     }
 }
 
-// The child has its own reducer to modify the shared state
-class ProfileHeaderReducer : StelleReducer<DashboardState, StelleEvent> {
-    override fun reduce(previousState: DashboardState, event: StelleEvent): DashboardState {
-        return if (event is ProfileNameLoadedEvent) {
-            previousState.copy(userName = event.newName)
-        } else {
-            previousState
-        }
-    }
+// MovesViewModel (Child) - Similar structure...
+class MovesViewModel(
+    private val getMovesUseCase: GetPokemonMovesUseCase
+) : StelleChildViewModelKoin<PokemonDetailState, StelleEvent>(MovesReducer()) {
+    // ... handles LoadMovesIntent and sends MovesLoadedEvent ...
 }
+
+// Each child can have its own Reducer to modify the shared state
+class StatsReducer : StelleReducer<PokemonDetailState, StelleEvent> { /* ... */ }
+class MovesReducer : StelleReducer<PokemonDetailState, StelleEvent> { /* ... */ }
 ```
 
 #### Step 3: Create the Parent ViewModel and Container
 
-The parent orchestrates the children. It must implement `StelleChildViewModelContainer` via a helper class to declare its children.
+The parent orchestrates the children. The container now correctly lists all children.
 
 ```kotlin
-// The container lists the children
-class DashboardChildContainer(
-    val profileHeaderViewModel: ProfileHeaderViewModel
-) : StelleChildViewModelContainer<DashboardState> {
-    override val childrenViewModels = listOf(profileHeaderViewModel)
+// The container lists ALL children
+class DetailChildContainer(
+    val statsViewModel: StatsViewModel,
+    val movesViewModel: MovesViewModel
+) : StelleChildViewModelContainer<PokemonDetailState> {
+    override val childrenViewModels = listOf(statsViewModel, movesViewModel)
 }
 
 // The Parent ViewModel
-class DashboardViewModel(
-    data: StelleData<DashboardState>,
-    reducer: DashboardReducer,
-) : StelleViewModelKoin<DashboardState, StelleEvent>(data, reducer) {
+class PokemonDetailViewModel(
+    data: StelleData<PokemonDetailState>,
+    reducer: PokemonDetailReducer, // Parent can have its own reducer for global state
+) : StelleViewModelKoin<PokemonDetailState, StelleEvent>(data, reducer) {
 
-    // The parent's handleIntent will automatically delegate to its children.
-    // It can also handle its own global intents, like a full-screen refresh.
+    // The parent's handleIntent automatically delegates to its children.
+    // It can also handle its own global intents if needed.
     override fun handleIntent(intent: StelleIntent) {
-        // e.g., handle a global RefreshDashboardIntent
-        super.handleIntent(intent) // This is crucial to pass the intent to the children
+        super.handleIntent(intent) // This is crucial to pass the intent to ALL children
     }
 }
 ```
 
 #### Step 4: Configure Koin with a Scope
 
-To make this work, you **must** use a Koin `scope` for the parent ViewModel. This tells Koin how to build the children whenever an instance of the parent is created.
+You **must** use a Koin `scope` for the parent to define how its children are built.
 
 ```kotlin
-val dashboardModule = module {
+val detailModule = module {
     // Dependencies for the Parent
-    factory { DashboardData(DashboardState()) }
-    factoryOf(::DashboardReducer)
-    viewModelOf(::DashboardViewModel)
+    factory { PokemonDetailData(...) }
+    factoryOf(::PokemonDetailReducer)
+    viewModelOf(::PokemonDetailViewModel)
 
-    // Scope for the Parent to define its Children
-    scope<DashboardViewModel> {
-        // 1. Define dependencies for the child
-        factoryOf(::ProfileHeaderReducer)
-        factoryOf(::ProfileHeaderViewModel)
+    // Dependencies for the Children (UseCases)
+    factoryOf(::GetPokemonStatsUseCase)
+    factoryOf(::GetPokemonMovesUseCase)
 
-        // 2. Define the container that links them
-        factory<StelleChildViewModelContainer<DashboardState>> {
-            DashboardChildContainer(get()) // Koin injects the ProfileHeaderViewModel
+    // Scope for the Parent to define its Children and their dependencies
+    scope<PokemonDetailViewModel> {
+        // 1. Define dependencies for the children
+        factoryOf(::StatsReducer)
+        factoryOf(::MovesReducer)
+        factoryOf(::StatsViewModel)
+        factoryOf(::MovesViewModel)
+
+        // 2. Define the container that links them all
+        factory<StelleChildViewModelContainer<PokemonDetailState>> {
+            DetailChildContainer(get(), get()) // Koin injects both children
         }
     }
 }
 ```
 
-Now, your complex `DashboardScreen` can be built from smaller, focused Composables, each interacting with its own dedicated ViewModel logic, while the state remains consistent and unified.
+Now, your `PokemonDetailScreen` can be built from smaller, focused Composables (`PokemonStatsSection`, `PokemonMovesSection`), keeping your UI and logic perfectly decoupled and maintainable.
