@@ -17,3 +17,6 @@ Whether you are just getting started or want to explore advanced patterns, these
 
 4.  **[Dispatchers Module Guide](https://github.com/stellelibs/StelleMVI/wiki/Dispatchers-Module-Guide)**  
     *Understand the `dispatchers` module and how it provides a consistent way to manage coroutine dispatchers across all platforms.*
+
+5.  **[Advanced Guide: Parent-Child ViewModels](https://github.com/stellelibs/StelleMVI/wiki/Advanced-Guide:-Parent-Child-ViewModels)**  
+    *Explore the powerful Parent-Child pattern for managing complexity in large screens.*
