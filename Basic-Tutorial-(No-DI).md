@@ -97,6 +97,7 @@ class LandingScreen(
     @Composable
     override fun createViewModel(): LandingViewModel {
         // Manually create the ViewModel and its dependencies you can do it with your DI
+        // You can use the optional modules for koin  **Learn how to integrate StelleMVI with Koin:** **[Koin Integration Guide](https://github.com/stellelibs/StelleMVI/wiki/Koin-Integration-Guide)**
         val getPokemonsUseCase = GetPokemonsUseCase(...)
         return  val viewModel: LoginViewModel = viewModel(
         factory = PokemonViewModelFactory(getPokemonsUseCase)
