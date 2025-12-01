@@ -55,8 +55,17 @@ class LandingScreen(
     private val navigateToDetail: (Pokemon) -> Unit
 ) : StelleScreenKoin<LandingState, LandingViewModel>() {
 
-    // By overriding viewModelClass, Koin can inject the ViewModel directly
-    // This is the recommended approach for type-safety.
+    /* By overriding viewModelClass, Koin can inject the ViewModel directly
+     This is the recommended approach for type-safety.
+     this is opcional if not you need to inject it with the scope of the screen and bind to StelleViewModel
+  scope<DetailScreen> {
+        factory { DetailData() }
+        factoryOf(::DetailReducer)
+        viewModelOf(::DetailViewModel) bind StelleViewModel::class
+    }
+   */
+
+
     override val viewModelClass = LandingViewModel::class
 
     // The createViewModel() method is now gone!
