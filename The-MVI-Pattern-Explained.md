@@ -14,14 +14,14 @@ The **Model** in MVI. It is a simple, immutable data class that represents the e
 Represents a user's *intention* to perform an action, such as clicking a button, typing in a search bar, or pulling to refresh.
 - **In StelleMVI**: Any `object` or `class` that implements the `StelleIntent` interface.
 
-### 3. ViewModel (or Store)
+### 3. ViewModel/Data (or Store)
 The central orchestrator. Its job is to:
 - **Receive Intents** from the View.
 - **Execute business logic** (often by calling a `UseCase`).
 - **Emit Events** that will be processed by a `Reducer` to create a new state.
 - **Expose the `State`** as an observable stream for the View.
 - **Trigger one-time `Effects`**.
-- **In StelleMVI**: A class that extends `StelleViewModel` or `StelleViewModelKoin`.
+- **In StelleMVI**: A class that extends `StelleViewModel` or `StelleViewModelKoin` and `StelleData.
 
 ### 4. Event
 An internal action that represents a completed operation. While an `Intent` is *what the user wants to do*, an `Event` is *what has happened* as a result of some logic. For example, a `LoadDataIntent` might result in a `DataLoadedEvent` or a `DataLoadingErrorEvent`.
@@ -35,7 +35,7 @@ A **pure function** with a simple responsibility: take the previous `State` and 
 The UI layer. It has only two main responsibilities:
 1.  **Render the State**: Observe the `State` stream from the `ViewModel` and display it.
 2.  **Capture User Input**: Translate user interactions into `Intents` and send them to the `ViewModel`.
-- **In StelleMVI**: A class that extends `StelleScreen` or `StelleScreenKoin`.
+- **In StelleMVI**: A class that extends `StelleScreen` or `StelleScreenKoin` .
 
 ### 7. Effect (Side-Effect)
 Represents a one-time action that the View should perform, such as navigating to another screen, showing a Toast, or displaying a SnackBar. Unlike `State`, which is persistent, an `Effect` is consumed once and then forgotten.
