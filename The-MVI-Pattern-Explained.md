@@ -62,21 +62,22 @@ graph TD
         UseCase["<b>UseCase</b><br/>(StelleUseCase)"]
     end
 
-    View -- "1. Envía Intent<br/>(StelleIntent)" --> ViewModel
-    ViewModel -- "2. Llama a" --> UseCase
-    UseCase -- "3. Devuelve un Resultado" --> ViewModel
-    ViewModel -- "4. Crea un Event<br/>(StelleEvent)" --> Reducer
-    Reducer -- "5. Crea un nuevo" --> State
-    ViewModel -- "6. Guarda y expone el" --> State
-    State -- "7. Es observado por la" --> View
-    ViewModel -. "8. Dispara un" .-> Effect
-    Effect -. "9. Es manejado por la" .-> View
+    View -- "1. Sends Intent<br/>(StelleIntent)" --> ViewModel
+    ViewModel -- "2. Calls" --> UseCase
+    UseCase -- "3. Returns Result" --> ViewModel
+    ViewModel -- "4. Creates Event<br/>(StelleEvent)" --> Reducer
+    Reducer -- "5. Creates new" --> State
+    ViewModel -- "6. Saves & exposes" --> State
+    State -- "7. Is observed by" --> View
+    ViewModel -. "8. Triggers an" .-> Effect
+    Effect -. "9. Is handled by" .-> View
 
     style ViewModel fill:#D6E3FF,stroke:#415F91,stroke-width:2px
     style View fill:#F3F3FA,stroke:#44474E,stroke-width:1px
     style State fill:#E7E8EE,stroke:#44474E,stroke-width:1px
     style Effect fill:#FFF,stroke:#006A66,stroke-width:2px,stroke-dasharray: 5 5
 ```
+
 
 
 1.  The **User** interacts with the **View** (e.g., clicks a button).
