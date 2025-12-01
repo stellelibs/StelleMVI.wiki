@@ -61,7 +61,7 @@ The ViewModel connects everything. It handles intents, calls use cases, and send
 class LandingViewModel(
     data: StelleData<LandingState>,
     reducer: LandingReducer,
-    private val getPokemonsUseCase: GetPokemonsUseCase // Injected by Koin
+    private val getPokemonsUseCase: GetPokemonsUseCase 
 ) : StelleViewModelKoin<LandingState, StelleEvent>(data, reducer) {
 
     init {
