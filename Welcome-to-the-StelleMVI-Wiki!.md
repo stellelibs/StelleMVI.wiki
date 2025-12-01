@@ -7,4 +7,3 @@ Whether you are just getting started or want to explore advanced patterns, these
 ## Tutorials
 
 *   **[Practical Tutorial (English)](https://github.com/stellelibs/StelleMVI/wiki/Practical-Tutorial-(English))**
-*   **[Tutorial Práctico (Español)](https://github.com/stellelibs/StelleMVI/wiki/Tutorial-Práctico-(Español))**
