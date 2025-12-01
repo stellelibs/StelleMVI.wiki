@@ -52,9 +52,7 @@ graph TD
     end
 
     subgraph "Presentation Logic (ViewModel)"
-ViewModel["<b>ViewModel 
-Data</b><br/>(contains <b>StelleData</b>)<br/><i>StelleViewModel / StelleViewModelKoin
-StelleData</i>"]
+ViewModel["<b>ViewModel</b><br/>(contains <b>StelleData</b>)<br/><i>StelleViewModel / StelleViewModelKoin</i>"]
         
         Reducer["<b>Reducer</b><br/>(StelleReducer)"]
         State["<b>State</b><br/>(StelleState)"]
