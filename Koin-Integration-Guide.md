@@ -115,3 +115,5 @@ internal fun presentationModule() = module {
     }
 }
 ```
+
+This pattern allows you to build highly complex, yet perfectly decoupled, UI components.
