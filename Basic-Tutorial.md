@@ -125,10 +125,8 @@ This tutorial covers the basic, manual setup of StelleMVI. For cleaner architect
 dependency management in a real-world application, integrating a service locator or dependency
 injection framework is highly recommended.
 
-- **Learn how to integrate StelleMVI with Koin:** *
-  *[Koin Integration Guide](https://github.com/stellelibs/StelleMVI/wiki/Koin-Integration-Guide)**
+- **Learn how to integrate StelleMVI with Koin:** 
+  **[Koin Integration Guide](https://github.com/stellelibs/StelleMVI/wiki/Koin-Integration-Guide)**
 
-- *
-  *[Advanced Guide: Parent-Child ViewModels](https://github.com/stellelibs/StelleMVI/wiki/Advanced-Guide:-Parent-Child-ViewModels)
-  **  
-  *Explore the powerful Parent-Child pattern for managing complexity in large screens.*
+- **[Advanced Guide: Parent-Child ViewModels](https://github.com/stellelibs/StelleMVI/wiki/Advanced-Guide:-Parent-Child-ViewModels)**  
+  **Explore the powerful Parent-Child pattern for managing complexity in large screens.**
