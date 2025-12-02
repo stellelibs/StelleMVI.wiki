@@ -8,7 +8,7 @@ to walk you through the core concepts and features of StelleMVI.
 
 ## Core Guides
 
-1. **[The MVI Pattern Explained](https://github.com/stellelibs/StelleMVI/wiki/The-MVI-Pattern-Explained)**  
+1. **[The MVI Pattern](https://github.com/stellelibs/StelleMVI/wiki/The-MVI-Pattern)**  
    *Start here to understand the core principles of the Model-View-Intent architecture and how
    StelleMVI implements it.*
 
